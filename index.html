@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hariprashanth Mestry – Front-End Developer</title>
+    <meta
+      name="description"
+      content="Fresher front-end developer skilled in HTML, CSS, JavaScript and React. Based in Mumbai."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f2f4f3;
+        --panel: #ffffff;
+        --ink: #101820;
+        --muted: #4f5d57;
+        --line: #d3dad6;
+        --green: #0b7a5c;
+        --blue: #2a55e0;
+        --soft: #e3ebe7;
+        --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+        --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 72px;
+      }
+      body {
+        font-family: var(--body);
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.65;
+        font-size: 1.05rem;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(242, 244, 243, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .logo {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.25rem;
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      nav ul {
+        display: flex;
+        gap: 1.75rem;
+        list-style: none;
+      }
+      nav a {
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: var(--muted);
+        padding: 0.25rem 0;
+        border-bottom: 2px solid transparent;
+      }
+      nav a:hover,
+      nav a.on {
+        color: var(--ink);
+        border-color: var(--green);
+      }
+      .menu-btn {
+        display: none;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0.4rem 0.8rem;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        color: var(--ink);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 5rem 0 4rem;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+      .hero h1 {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+        margin-bottom: 1.25rem;
+      }
+      .hero .lead {
+        color: var(--muted);
+        max-width: 34rem;
+        margin-bottom: 1.75rem;
+      }
+      .name {
+        font-family: var(--mono);
+        font-size: 0.9rem;
+        color: var(--green);
+        margin-bottom: 1rem;
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1.75rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 1.4rem;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 2px solid var(--ink);
+        transition:
+          transform 0.15s,
+          background 0.15s,
+          color 0.15s;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+      }
+      .btn.fill {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn.line:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.5rem;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .profile-pics {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .profile-pics img {
+        width: 100%;
+        max-width: 300px;
+        border-radius: 50%;
+      }
+      .profile-pics img:hover {
+        transform: scale(1.02);
+        transition: transform 0.2s;
+      }
+
+      
+
+      /* Sheet demo (the one memorable element) */
+      .sheet {
+        background: var(--panel);
+        border: 1px solid var(--ink);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+      .sheet-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.6rem 0.9rem;
+        background: var(--soft);
+        border-bottom: 1px solid var(--ink);
+        font-family: var(--mono);
+        font-size: 0.78rem;
+      }
+      .run {
+        background: var(--green);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 0.35rem 0.8rem;
+        font: 600 0.8rem var(--mono);
+        cursor: pointer;
+      }
+      .run:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .sheet table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: var(--mono);
+        font-size: 0.82rem;
+      }
+      .sheet th,
+      .sheet td {
+        padding: 0.55rem 0.9rem;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      .sheet th {
+        color: var(--muted);
+        font-weight: 500;
+        background: #fafbfa;
+      }
+      .sheet td:last-child {
+        width: 34%;
+      }
+      .st {
+        display: inline-block;
+        padding: 0.1rem 0.5rem;
+        border-radius: 99px;
+        background: #eef0ef;
+        color: var(--muted);
+      }
+      .st.ok {
+        background: #d6f0e6;
+        color: #085c45;
+      }
+      .sheet pre {
+        padding: 0.9rem;
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        line-height: 1.6;
+        color: var(--muted);
+        background: #fafbfa;
+        overflow-x: auto;
+      }
+      .sheet pre b {
+        color: var(--blue);
+        font-weight: 500;
+      }
+
+      /* Sections */
+      section.block {
+        padding: 4.5rem 0;
+        border-top: 1px solid var(--line);
+      }
+      h2 {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 0.6rem;
+      }
+      .sub {
+        color: var(--muted);
+        max-width: 36rem;
+        margin-bottom: 2.5rem;
+      }
+      .about p {
+        max-width: 42rem;
+        margin-bottom: 1rem;
+        color: var(--muted);
+      }
+      .about p:first-of-type {
+        color: var(--ink);
+        font-size: 1.2rem;
+      }
+
+      /* Experience */
+      .job {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 1.5rem;
+        padding: 1.75rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .job:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .job .when {
+        font-family: var(--mono);
+        font-size: 0.82rem;
+        color: var(--green);
+      }
+      .job h3 {
+        font-family: var(--display);
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+      }
+      .job ul {
+        padding-left: 1.1rem;
+        color: var(--muted);
+      }
+      .job li {
+        margin-bottom: 0.4rem;
+      }
+
+      /* Skills */
+      .stack {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+      }
+      .tech {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1.5rem;
+      }
+      .tech h3 {
+        font-family: var(--display);
+        font-size: 1.2rem;
+        margin-bottom: 0.35rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+      }
+      .tag {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: #085c45;
+        background: #d6f0e6;
+        border-radius: 99px;
+        padding: 0.1rem 0.6rem;
+        white-space: nowrap;
+      }
+      .tech p {
+        color: var(--muted);
+        font-size: 0.97rem;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+      }
+      .chips span {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 8px;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.9rem;
+      }
+
+      /* Projects */
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+      .proj {
+        background: var(--panel);
+        border: 1px solid var(--ink);
+        border-radius: 12px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        transition: transform 0.2s;
+      }
+      .proj:hover {
+        transform: translateY(-4px);
+      }
+      .proj h3 {
+        font-family: var(--display);
+        font-size: 1.2rem;
+      }
+      .proj p {
+        color: var(--muted);
+        font-size: 0.97rem;
+        flex: 1;
+      }
+      .proj .stack-line {
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        color: var(--blue);
+      }
+
+      /* Education */
+      .edu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+      }
+      .edu div {
+        border-left: 4px solid var(--green);
+        padding: 0.4rem 0 0.4rem 1.25rem;
+      }
+      .edu h3 {
+        font-family: var(--display);
+        font-size: 1.2rem;
+      }
+      .edu .where {
+        font-weight: 600;
+        color: var(--green);
+        margin-bottom: 0.3rem;
+      }
+      .edu p {
+        color: var(--muted);
+        font-size: 0.97rem;
+      }
+
+      /* Contact */
+      .contact {
+        background: var(--ink);
+        color: #fff;
+        border-radius: 16px;
+        padding: 3.5rem 2.5rem;
+      }
+      .contact h2 {
+        color: #fff;
+      }
+      .contact .sub {
+        color: #b8c4be;
+      }
+      .contact ul {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .contact li span {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: #8fa39a;
+        margin-bottom: 0.25rem;
+      }
+      .contact a {
+        color: #fff;
+        word-break: break-word;
+      }
+      .contact .btn {
+        border-color: #fff;
+        color: #fff;
+      }
+      .contact .btn:hover {
+        background: #fff;
+        color: var(--ink);
+      }
+      footer {
+        padding: 2rem 0 3rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* One reveal on load only */
+      @media (prefers-reduced-motion: no-preference) {
+        .hero .wrap > * {
+          animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+        .hero .wrap > *:nth-child(2) {
+          animation-delay: 0.12s;
+        }
+        @keyframes rise {
+          from {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .btn,
+        .proj {
+          transition: none;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .menu-btn {
+          display: block;
+        }
+        nav ul {
+          display: none;
+          position: absolute;
+          top: 64px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          gap: 0;
+          background: var(--bg);
+          border-bottom: 1px solid var(--line);
+          padding: 0.5rem 1.5rem 1rem;
+        }
+        nav ul.open {
+          display: flex;
+        }
+        nav li a {
+          display: block;
+          padding: 0.7rem 0;
+        }
+        .hero {
+          padding: 3rem 0;
+        }
+        .hero .wrap,
+        .stack,
+        .projects,
+        .edu,
+        .contact ul {
+          grid-template-columns: 1fr;
+        }
+        .job {
+          grid-template-columns: 1fr;
+          gap: 0.4rem;
+        }
+        .contact {
+          padding: 2.5rem 1.5rem;
+        }
+        .profile-pics {
+        display: none;
+        }
+
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#home">Hariprashanth Mestry</a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="nav-list">
+          Menu
+        </button>
+        <nav aria-label="Main">
+          <ul id="nav-list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Training</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <p class="name">Mumbai, India</p>
+            <h1>
+              I build fast, clean interfaces with HTML, CSS, JavaScript and
+              React.
+            </h1>
+            <p class="lead">
+              Fresher front-end developer with an electronics engineering
+              diploma, ready to join a team and ship real products.
+            </p>
+            <div class="btns">
+              <a href="#projects" class="btn fill">See my work</a>
+              <a href="#contact" class="btn line">Get in touch</a>
+            </div>
+            <div class="facts">
+              <span>📞 +91 7045956679</span>
+              <span>✉️ hariprashanthmestry819@gmail.com</span>
+            </div>
+          </div>
+
+          <div class="profile-pics">
+            <img src="./portrait_hd.png" alt="Profile Image">
+          </div>
+  
+         
+        </div>
+      </section>
+
+      <section class="block about" id="about">
+        <div class="wrap">
+          <h2>About</h2>
+          <p>
+            I'm a fresher front-end developer who builds fast, accessible,
+            responsive interfaces.
+          </p>
+          <p>
+            With a diploma in Electronics Engineering, I came to software
+            through problem-solving: breaking things down, testing them and
+            fixing what doesn't work. I've completed my front-end development
+            training and work confidently in HTML5, CSS3, modern JavaScript and
+            React.
+          </p>
+          <p>
+            I'm looking for my first front-end role, where I can
+            contribute to real projects and keep learning from experienced
+            developers.
+          </p>
+        </div>
+      </section>
+
+      <section class="block" id="experience">
+        <div class="wrap">
+          <h2>Training</h2>
+          <p class="sub">
+            Completed front-end development training, backed by hands-on
+            practice projects.<br/><br/>
+            Pending :  Backend and database training.
+          </p>
+
+          <div class="job">
+            <div class="when">Completed<br />Front-end development</div>
+            <div>
+              <h3>Front-End Development Training</h3>
+              <ul>
+                <li>
+                  Built responsive, accessible pages with semantic HTML5 and
+                  modern CSS (Grid, Flexbox, custom properties).
+                </li>
+                <li>
+                  Wrote ES6+ JavaScript: DOM manipulation, events, async code
+                  with fetch and promises, and modules.
+                </li>
+                <li>
+                  Developed React applications using components, props, hooks,
+                  context and React Router.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="block" id="skills">
+        <div class="wrap">
+          <h2>Skills</h2>
+          <p class="sub">The front-end stack I have completed and practised.</p>
+
+          <div class="stack">
+            <div class="tech">
+              <h3>HTML5 <span class="tag">Mastered</span></h3>
+              <p>
+                Semantic structure, forms, accessibility (ARIA, keyboard
+                support) and SEO-friendly markup.
+              </p>
+            </div>
+            <div class="tech">
+              <h3>CSS3 <span class="tag">Mastered</span></h3>
+              <p>
+                Responsive layouts with Grid and Flexbox, custom properties,
+                animations and mobile-first design.
+              </p>
+            </div>
+            <div class="tech">
+              <h3>JavaScript (ES6+) <span class="tag">Mastered</span></h3>
+              <p>
+                DOM and events, async code with fetch and promises, modules, and
+                clean, reusable functions.
+              </p>
+            </div>
+            <div class="tech">
+              <h3>React <span class="tag">Mastered</span></h3>
+              <p>
+                Components, props, hooks, context, conditional rendering, lists
+                and forms, and React Router.
+              </p>
+            </div>
+          </div>
+
+          <div class="chips" aria-label="Additional skills">
+            <span>Responsive design</span><span>REST APIs</span
+            ><span>Git &amp; GitHub</span> <span>Google Apps Script</span
+            ><span>Prompt engineering</span
+            ><span>Electronics fundamentals</span>
+            <span>Technical problem solving</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="projects">
+        <div class="wrap">
+          <h2>Projects</h2>
+          <p class="sub">
+            Replace the links below with your live demos and GitHub
+            repositories.
+          </p>
+
+          <div class="projects">
+            <article class="proj">
+              <h3>Weather Dashboard</h3>
+              <p>
+                A React app that fetches live forecast data from an API, with
+                city search, loading and error states, and a responsive layout.
+              </p>
+              <span class="stack-line">React · JavaScript · REST API</span>
+              <a class="btn line" href="#">View project</a>
+            </article>
+            <article class="proj">
+              <h3>Task Manager</h3>
+              <p>
+                Add, edit, filter and complete tasks, with state managed through
+                hooks and context.
+              </p>
+              <span class="stack-line">React · Hooks · Context</span>
+              <a class="btn line" href="#">View project</a>
+            </article>
+            <article class="proj">
+              <h3>Old Portfolio</h3>
+              <p>
+                Operations & Automation Executive | Aspiring Full-Stack Developer
+              </p>
+              <span class="stack-line">HTML · CSS · JavaScript</span>
+              <a class="btn line" href="https://hariprashanthmestry-prog.github.io/My-Portfolio/" target="_blank">View source</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="education">
+        <div class="wrap">
+          <h2>Education</h2>
+          <p class="sub">
+            Engineering foundations, plus completed front-end development
+            training.
+          </p>
+          <div class="edu">
+            <div>
+              <h3>Diploma in Electronics Engineering</h3>
+              <p class="where">Government Polytechnic, Mumbai</p>
+              <p>
+                Core engineering principles, hardware foundations and technical
+                problem-solving.
+              </p>
+            </div>
+            <div>
+              <h3>12th Grade (PCMB)</h3>
+              <p class="where">Patuck Technical High School</p>
+              <p>Physics, Chemistry, Mathematics and Biology.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="contact">
+        <div class="wrap">
+          <div class="contact">
+            <h2>Let's work together</h2>
+            <p class="sub">
+              Open to front-end developer roles, internships and freelance
+              projects.
+            </p>
+            <ul>
+              <li>
+                <span>Phone</span><a href="tel:+917045956679">+91 7045956679</a>
+              </li>
+              <li>
+                <span>Email</span
+                ><a href="mailto:hariprashanthmestry819@gmail.com"
+                  >hariprashanthmestry819@gmail.com</a
+                >
+              </li>
+              <li><span>Location</span>Mumbai, Maharashtra, India</li>
+            </ul>
+            <a class="btn" href="mailto:hariprashanthmestry819@gmail.com"
+              >Send an email</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        &copy; <span id="year">2026</span> Hariprashanth Mestry
+      </div>
+    </footer>
+  </body>
+  <script src="./index.js"></script>
+</html>
