@@ -73,3 +73,9 @@
           ),
         );
       });
+
+      function handleViewProject() {
+  alert(
+    "This project is currently under development—only the frontend is complete. Due to confidentiality and sensitive information, it cannot be shared publicly, though I would be happy to showcase it during an interview."
+  ).classList.add("alert");
+};

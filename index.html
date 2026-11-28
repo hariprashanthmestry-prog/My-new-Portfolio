@@ -109,6 +109,24 @@
         cursor: pointer;
         color: var(--ink);
       }
+      #pre-job {
+        width: 150px;
+        height: 50px;
+        border-radius: 5px;
+        border: 2px solid black;
+        border-color: #101820;
+        padding: 10px;
+      }
+      #pre-job:hover {
+        transform: skewX (10px);
+        background-color: #101820;
+        color: white;
+        transition:
+          transform 0.15s,
+          background 0.15s,
+          color 0.15s;
+        cursor: pointer;
+      }
 
       /* Hero */
       .hero {
@@ -186,15 +204,16 @@
       }
       .profile-pics img {
         width: 100%;
-        max-width: 300px;
+        max-width: 400px;
+        border: 2px solid black;
         border-radius: 50%;
+        animation: boderColor 6s ease-in-out infinite;
       }
       .profile-pics img:hover {
-        transform: scale(1.02);
-        transition: transform 0.2s;
+        transform: scale(1.05);
+        transition: transform 0.3s ease-in-out;
+        cursor: grab;
       }
-
-      
 
       /* Sheet demo (the one memorable element) */
       .sheet {
@@ -480,6 +499,14 @@
         color: var(--muted);
         font-size: 0.9rem;
       }
+      .alert {
+        background: #fef3f2;
+        color: #b42318;
+        border: 1px solid #fcd5d2;
+        border-radius: 8px;
+        padding: 0.9rem 1.25rem;
+        font-size: 0.95rem;
+      }
 
       /* One reveal on load only */
       @media (prefers-reduced-motion: no-preference) {
@@ -511,6 +538,10 @@
       }
 
       @media (max-width: 860px) {
+        nav {
+          display: flex;
+          justify-content: space-between;
+        }
         .menu-btn {
           display: block;
         }
@@ -533,6 +564,24 @@
           display: block;
           padding: 0.7rem 0;
         }
+        #pre-job {
+          width: 200px;
+          height: 50px;
+          border-radius: 5px;
+          border: 2px solid black;
+          border-color: #101820;
+          padding: 10px;
+        }
+        #pre-job:hover {
+          transform: skewX (10px);
+          background-color: #101820;
+          color: white;
+          transition:
+            transform 0.15s,
+            background 0.15s,
+            color 0.15s;
+          cursor: pointer;
+        }
         .hero {
           padding: 3rem 0;
         }
@@ -551,9 +600,8 @@
           padding: 2.5rem 1.5rem;
         }
         .profile-pics {
-        display: none;
+          display: none;
         }
-
       }
     </style>
   </head>
@@ -572,6 +620,13 @@
             <li><a href="#projects">Projects</a></li>
             <li><a href="#education">Education</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li>
+              <a
+                href="https://hariprashanthmestry-prog.github.io/My-Portfolio/"
+                id="pre-job"
+                >Previous job Portfolio</a
+              >
+            </li>
           </ul>
         </nav>
       </div>
@@ -601,10 +656,8 @@
           </div>
 
           <div class="profile-pics">
-            <img src="./portrait_hd.png" alt="Profile Image">
+            <img src="./portrait_hd.png" alt="Profile Image" />
           </div>
-  
-         
         </div>
       </section>
 
@@ -623,9 +676,8 @@
             React.
           </p>
           <p>
-            I'm looking for my first front-end role, where I can
-            contribute to real projects and keep learning from experienced
-            developers.
+            I'm looking for my first front-end role, where I can contribute to
+            real projects and keep learning from experienced developers.
           </p>
         </div>
       </section>
@@ -635,8 +687,8 @@
           <h2>Training</h2>
           <p class="sub">
             Completed front-end development training, backed by hands-on
-            practice projects.<br/><br/>
-            Pending :  Backend and database training.
+            practice projects.<br /><br />
+            Pending : Backend and database training.
           </p>
 
           <div class="job">
@@ -659,7 +711,6 @@
               </ul>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -700,11 +751,12 @@
           </div>
 
           <div class="chips" aria-label="Additional skills">
-            <span>Responsive design</span><span>REST APIs</span
+            <span>Responsive design</span><span>APIs</span
             ><span>Git &amp; GitHub</span> <span>Google Apps Script</span
             ><span>Prompt engineering</span
             ><span>Electronics fundamentals</span>
             <span>Technical problem solving</span>
+            <span>Frontend Design and development </span>
           </div>
         </div>
       </section>
@@ -712,10 +764,7 @@
       <section class="block" id="projects">
         <div class="wrap">
           <h2>Projects</h2>
-          <p class="sub">
-            Replace the links below with your live demos and GitHub
-            repositories.
-          </p>
+          <p class="sub">Below I have Provided My Project Links</p>
 
           <div class="projects">
             <article class="proj">
@@ -728,21 +777,26 @@
               <a class="btn line" href="#">View project</a>
             </article>
             <article class="proj">
-              <h3>Task Manager</h3>
+              <h3>PDF Case Management System (React App)</h3>
               <p>
-                Add, edit, filter and complete tasks, with state managed through
-                hooks and context.
+                Developed a role-based React application (User/Uploader, Editor, and Admin) to streamline PDF uploads, document reviews, flagging, and work tracking, replacing the manual Gmail-based process.
               </p>
               <span class="stack-line">React · Hooks · Context</span>
-              <a class="btn line" href="#">View project</a>
+              <a class="btn line" onclick="handleViewProject()">View project</a>
             </article>
             <article class="proj">
               <h3>Old Portfolio</h3>
               <p>
-                Operations & Automation Executive | Aspiring Full-Stack Developer
+                Operations & Automation Executive | Aspiring Full-Stack
+                Developer
               </p>
               <span class="stack-line">HTML · CSS · JavaScript</span>
-              <a class="btn line" href="https://hariprashanthmestry-prog.github.io/My-Portfolio/" target="_blank">View source</a>
+              <a
+                class="btn line"
+                href="https://hariprashanthmestry-prog.github.io/My-Portfolio/"
+                target="_blank"
+                >View source</a
+              >
             </article>
           </div>
         </div>
@@ -778,8 +832,7 @@
           <div class="contact">
             <h2>Let's work together</h2>
             <p class="sub">
-              Open to front-end developer roles, internships and freelance
-              projects.
+              Open to front-end developer roles and freelance projects.
             </p>
             <ul>
               <li>
